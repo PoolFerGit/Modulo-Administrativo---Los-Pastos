@@ -3,18 +3,13 @@ import {
 } from 'express';
 
 import {
-    validarAccesoUsuario, iniciarSesionGoogle
+     iniciarSesionGoogle
 } from '../controllers/auth.controller.js';
 
 
 const router =
     Router();
 
-
-router.post(
-    '/validar-usuario',
-    validarAccesoUsuario
-);
 
 router.post(
     '/google',

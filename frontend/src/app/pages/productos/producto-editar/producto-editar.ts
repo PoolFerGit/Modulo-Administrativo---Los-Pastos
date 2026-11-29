@@ -215,12 +215,6 @@ export class ProductoEditar
 
             next: (respuesta) => {
 
-                console.log(
-                    'Categorías recibidas:',
-                    respuesta
-                );
-
-
                 this.categorias.set(
                     respuesta.categorias
                 );
@@ -707,12 +701,6 @@ urlImagen(
             .subscribe({
 
                 next: (respuesta) => {
-
-                    console.log(
-                        'Producto actualizado:',
-                        respuesta
-                    );
-
 
                     this.mensajeExito.set(
                         'Producto actualizado correctamente.'

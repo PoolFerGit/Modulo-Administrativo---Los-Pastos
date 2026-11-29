@@ -53,11 +53,6 @@ export class ProductosService {
             );
 
     }
-    console.log(
-        'Buscando:',
-        buscar
-    );
-
     return this.http
         .get<RespuestaProductos>(
             this.apiUrl,

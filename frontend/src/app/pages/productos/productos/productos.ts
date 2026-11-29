@@ -63,10 +63,6 @@ cantidadProductosSinImagen =
 
  cargarProductos(buscar: string = ''): void {
 
-    console.log(
-        '1. Iniciando carga de productos'
-    );
-
     this.cargando.set(true);
 
     this.error.set('');
@@ -77,11 +73,6 @@ cantidadProductosSinImagen =
         .subscribe({
 
             next: (respuesta) => {
-
-                console.log(
-                    '2. Respuesta recibida:',
-                    respuesta
-                );
 
                 this.productos.set(
                     respuesta.productos

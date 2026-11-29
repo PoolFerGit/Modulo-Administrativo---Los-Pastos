@@ -4,62 +4,6 @@ import {listarCategoriasCatalogo, registrarProductoCatalogo, actualizarProductoC
 
 import {mapearProductoAGissi} from '../mappers/producto.mapper.js';
 
-export async function prepararProductoParaCatalogo(
-    idProducto
-) {
-
-    const productoAdmin =
-        await buscarProductoPorId(
-            idProducto
-        );
-
-    if (!productoAdmin) {
-        return null;
-    }
-
-    const productoGissi =
-        mapearProductoAGissi(
-            productoAdmin
-        );
-
-    const categorias =
-        await listarCategoriasCatalogo();
-
-    return {
-
-        origen_admin:
-            productoAdmin,
-
-        destino_gissi:
-            productoGissi,
-
-        datos_adicionales: {
-
-            color:
-                productoAdmin.color,
-
-            talla_tamano:
-                productoAdmin.talla_tamano,
-
-            imagen:
-                productoAdmin.imagen
-
-        },
-
-        categorias_disponibles:
-            categorias,
-
-        pendientes: [
-            'Definir categoria_id',
-            'Definir stock',
-            'Resolver la variante de talla/tamaño',
-            'Registrar imagen posteriormente'
-        ]
-
-    };
-
-}
-
 export async function crearProductoSincronizado(
     producto
 ) {

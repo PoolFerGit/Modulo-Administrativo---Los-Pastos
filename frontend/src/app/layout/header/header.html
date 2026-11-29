@@ -1,19 +1,51 @@
 <header class="header">
 
+
     <div>
-        <h2>Panel Administrativo</h2>
-        <p>Gestión de la plataforma Los Pastos</p>
+
+        <h2>
+            Panel Administrativo
+        </h2>
+
+        <p>
+            Gestión de la plataforma Los Pastos
+        </p>
+
     </div>
+
 
     <div class="user">
+
+
         <div class="avatar">
-            A
+
+            {{ inicialUsuario() }}
+
         </div>
 
+
         <div>
-            <strong>Administrador</strong>
-            <span>Usuario del sistema</span>
+
+            <strong>
+
+                {{
+                    authService
+                        .usuarioActual()
+                        ?.nombre
+                }}
+
+            </strong>
+
+            <span>
+
+                {{ nombreRol() }}
+
+            </span>
+
         </div>
+
+
     </div>
+
 
 </header>

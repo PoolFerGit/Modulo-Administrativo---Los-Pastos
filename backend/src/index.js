@@ -27,9 +27,10 @@ app.use(
     )
 );
 
-// Ruta principal de prueba
-app.get('/', (request, response) => {
-    response.send('¡Hola Mundo!');
+app.get('/api/health', (request, response) => {
+    response.status(200).json({
+        estado: 'ok'
+    });
 });
 
 // Rutas de productos
@@ -55,11 +56,7 @@ async function iniciarAplicacion() {
         await probarConexionCatalogo();
 
         // Si la conexión funciona, levantamos Express
-        app.listen(PORT, () => {
-            console.log(
-                `Servidor ejecutándose en http://localhost:${PORT}`
-            );
-        });
+        app.listen(PORT);
 
     } catch (error) {
 

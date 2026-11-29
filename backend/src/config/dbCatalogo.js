@@ -34,16 +34,6 @@ export async function probarConexionCatalogo() {
         connection =
             await catalogoPool.getConnection();
 
-        const [base] =
-            await connection.query(
-                'SELECT DATABASE() AS base_actual'
-            );
-
-        console.log(
-            'Base del catálogo:',
-            base[0].base_actual
-        );
-
     } catch (error) {
 
         console.error(

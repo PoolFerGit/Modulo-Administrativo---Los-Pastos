@@ -365,12 +365,6 @@ errorImagenes =
 
                 next: (respuesta) => {
 
-                    console.log(
-                        'Categoría registrada:',
-                        respuesta
-                    );
-
-
                     this.mensajeCategoria.set(
                         'Categoría registrada correctamente.'
                     );
@@ -791,12 +785,6 @@ limpiarImagenesSeleccionadas(): void {
                )
 
         };
-
-
-        console.log(
-            'Producto enviado:',
-            producto
-        );
 
 
         this.guardando.set(true);

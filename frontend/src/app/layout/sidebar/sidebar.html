@@ -62,11 +62,12 @@
 
     <div class="sidebar-footer">
 
-        <a routerLink="/login">
-
-            Cerrar sesión
-
-        </a>
+        <button
+    type="button"
+    (click)="authService.cerrarSesion()"
+>
+    Cerrar sesión
+    </button>
 
     </div>
 
