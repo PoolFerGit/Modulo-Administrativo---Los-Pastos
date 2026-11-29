@@ -1,11 +1,12 @@
 import {
     Injectable,
-    signal
+    computed,
+    inject
 } from '@angular/core';
 
 import {
-    RolUsuario
-} from '../models/usuario';
+    AuthService
+} from './auth';
 
 
 @Injectable({
@@ -14,70 +15,28 @@ import {
 export class PermisosService {
 
 
-    private rol =
-        signal<RolUsuario>(
-            this.obtenerRolInicial()
-        );
+    private authService =
+        inject(AuthService);
 
 
     rolActual =
-        this.rol.asReadonly();
-
-
-    private obtenerRolInicial():
-        RolUsuario {
-
-        const rolGuardado =
-            localStorage.getItem(
-                'rolUsuario'
-            );
-
-
-        if (
-            rolGuardado === 'ADMIN' ||
-            rolGuardado === 'DEVELOPER' ||
-            rolGuardado === 'EDITOR'
-        ) {
-
-            return rolGuardado;
-
-        }
-
-
-        localStorage.setItem(
-            'rolUsuario',
-            'ADMIN'
+        computed(
+            () =>
+                this.authService
+                    .usuarioActual()
+                    ?.rol ?? null
         );
-
-
-        return 'ADMIN';
-
-    }
-
-
-    establecerRol(
-        rol: RolUsuario
-    ): void {
-
-        localStorage.setItem(
-            'rolUsuario',
-            rol
-        );
-
-
-        this.rol.set(
-            rol
-        );
-
-    }
 
 
     puedeVerUsuarios():
         boolean {
 
         return (
-            this.rol() === 'ADMIN' ||
-            this.rol() === 'DEVELOPER'
+            this.rolActual() ===
+                'ADMIN' ||
+
+            this.rolActual() ===
+                'DEVELOPER'
         );
 
     }
@@ -87,7 +46,8 @@ export class PermisosService {
         boolean {
 
         return (
-            this.rol() === 'ADMIN'
+            this.rolActual() ===
+            'ADMIN'
         );
 
     }
@@ -97,8 +57,11 @@ export class PermisosService {
         boolean {
 
         return (
-            this.rol() === 'ADMIN' ||
-            this.rol() === 'DEVELOPER'
+            this.rolActual() ===
+                'ADMIN' ||
+
+            this.rolActual() ===
+                'DEVELOPER'
         );
 
     }
@@ -107,7 +70,10 @@ export class PermisosService {
     puedeGestionarProductos():
         boolean {
 
-        return true;
+        return (
+            this.rolActual() !==
+            null
+        );
 
     }
 

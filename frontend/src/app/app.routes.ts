@@ -11,6 +11,10 @@ import { ProductoEditar } from './pages/productos/producto-editar/producto-edita
 import { AdminLayout } from './layout/admin-layout/admin-layout';
 import {CategoriasImportacion} from './pages/productos/categorias-importacion/categorias-importacion';
 import { usuariosGuard} from './guards/usuarios.guard';
+
+import {authGuard} from './guards/auth.guard';
+
+
 export const routes: Routes = [
 
     {
@@ -27,6 +31,7 @@ export const routes: Routes = [
     {
         path: '',
         component: AdminLayout,
+        canActivate: [authGuard],
         children: [
 
             {

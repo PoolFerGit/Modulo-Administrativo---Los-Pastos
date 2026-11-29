@@ -68,3 +68,48 @@ export function verificarAutenticacion(
     }
 
 }
+
+
+export function permitirRoles(
+    ...roles
+) {
+
+    return (
+        request,
+        response,
+        next
+    ) => {
+
+        if (!request.usuario) {
+
+            return next(
+                new ApiError(
+                    401,
+                    'Debe iniciar sesión.'
+                )
+            );
+
+        }
+
+
+        if (
+            !roles.includes(
+                request.usuario.rol
+            )
+        ) {
+
+            return next(
+                new ApiError(
+                    403,
+                    'No tiene permisos para realizar esta operación.'
+                )
+            );
+
+        }
+
+
+        next();
+
+    };
+
+}

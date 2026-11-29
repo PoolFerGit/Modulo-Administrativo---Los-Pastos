@@ -125,3 +125,25 @@
 
     font-size: 13px;
 }
+.sidebar-footer button {
+    width: 100%;
+
+    padding: 10px;
+
+    color: #d8deea;
+
+    background: transparent;
+
+    border: none;
+
+    cursor: pointer;
+
+    text-align: left;
+
+    font-size: 14px;
+}
+
+
+.sidebar-footer button:hover {
+    color: white;
+}

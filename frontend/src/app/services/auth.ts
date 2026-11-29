@@ -1,6 +1,7 @@
 import {
     Injectable,
-    inject
+    inject,
+    signal
 } from '@angular/core';
 
 import {
@@ -49,6 +50,16 @@ export class AuthService {
         'http://localhost:3001/api/auth';
 
 
+    private usuario =
+        signal<Usuario | null>(
+            this.leerUsuarioGuardado()
+        );
+
+
+    usuarioActual =
+        this.usuario.asReadonly();
+
+
     iniciarSesionGoogle(
         credential: string
     ): Observable<RespuestaLogin> {
@@ -80,6 +91,11 @@ export class AuthService {
             )
         );
 
+
+        this.usuario.set(
+            respuesta.usuario
+        );
+
     }
 
 
@@ -94,6 +110,25 @@ export class AuthService {
 
 
     obtenerUsuario():
+        Usuario | null {
+
+        return this.usuario();
+
+    }
+
+
+    haySesion():
+        boolean {
+
+        return Boolean(
+            this.obtenerToken() &&
+            this.usuario()
+        );
+
+    }
+
+
+    private leerUsuarioGuardado():
         Usuario | null {
 
         const usuario =
@@ -124,16 +159,6 @@ export class AuthService {
     }
 
 
-    haySesion():
-        boolean {
-
-        return Boolean(
-            this.obtenerToken()
-        );
-
-    }
-
-
     cerrarSesion():
         void {
 
@@ -144,6 +169,11 @@ export class AuthService {
 
         localStorage.removeItem(
             'usuario'
+        );
+
+
+        this.usuario.set(
+            null
         );
 
 

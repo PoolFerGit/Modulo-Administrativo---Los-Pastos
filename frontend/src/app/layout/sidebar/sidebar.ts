@@ -4,7 +4,6 @@ import {
 } from '@angular/core';
 
 import {
-    Router,
     RouterLink,
     RouterLinkActive
 } from '@angular/router';
@@ -14,8 +13,8 @@ import {
 } from '../../services/permisos';
 
 import {
-    RolUsuario
-} from '../../models/usuario';
+    AuthService
+} from '../../services/auth';
 
 
 @Component({
@@ -39,47 +38,7 @@ export class Sidebar {
         inject(PermisosService);
 
 
-    private router =
-        inject(Router);
-
-
-    cambiarRol(
-        event: Event
-    ): void {
-
-        const select =
-            event.target as
-                HTMLSelectElement;
-
-
-        const rol =
-            select.value as
-                RolUsuario;
-
-
-        this.permisos
-            .establecerRol(
-                rol
-            );
-
-
-        if (
-            !this.permisos
-                .puedeVerUsuarios() &&
-            this.router.url
-                .startsWith(
-                    '/usuarios'
-                )
-        ) {
-
-            this.router.navigate(
-                [
-                    '/dashboard'
-                ]
-            );
-
-        }
-
-    }
+    authService =
+        inject(AuthService);
 
 }

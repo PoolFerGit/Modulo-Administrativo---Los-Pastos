@@ -38,11 +38,10 @@ export const usuariosGuard:
         }
 
 
-        return router
-            .createUrlTree(
-                [
-                    '/dashboard'
-                ]
-            );
+        return router.createUrlTree(
+            [
+                '/dashboard'
+            ]
+        );
 
     };
