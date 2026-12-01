@@ -244,6 +244,205 @@ export async function eliminarProductoCatalogo(
 
 }
 
+export async function buscarOCrearTallaCatalogo(
+    nombreTalla
+) {
+
+    const nombre =
+        String(
+            nombreTalla || 'Única'
+        ).trim();
+
+
+    const [existentes] =
+        await catalogoPool.query(
+            `SELECT
+                talla_id,
+                talla_nombre
+            FROM talla
+            WHERE LOWER(talla_nombre) = LOWER(?)
+            LIMIT 1`,
+            [
+                nombre
+            ]
+        );
+
+
+    if (existentes.length > 0) {
+
+        return existentes[0];
+
+    }
+
+
+    const [resultado] =
+        await catalogoPool.query(
+            `INSERT INTO talla
+            (
+                talla_nombre
+            )
+            VALUES (?)`,
+            [
+                nombre
+            ]
+        );
+
+
+    return {
+        talla_id:
+            resultado.insertId,
+
+        talla_nombre:
+            nombre
+    };
+
+}
+
+
+export async function buscarOCrearColorCatalogo(
+    nombreColor
+) {
+
+    const nombre =
+        String(
+            nombreColor || 'Personalizado'
+        ).trim();
+
+
+    const [existentes] =
+        await catalogoPool.query(
+            `SELECT
+                color_id,
+                color_nombre
+            FROM color
+            WHERE LOWER(color_nombre) = LOWER(?)
+            LIMIT 1`,
+            [
+                nombre
+            ]
+        );
+
+
+    if (existentes.length > 0) {
+
+        return existentes[0];
+
+    }
+
+
+    const [resultado] =
+        await catalogoPool.query(
+            `INSERT INTO color
+            (
+                color_nombre
+            )
+            VALUES (?)`,
+            [
+                nombre
+            ]
+        );
+
+
+    return {
+        color_id:
+            resultado.insertId,
+
+        color_nombre:
+            nombre
+    };
+
+}
+
+
+export async function registrarInventarioCatalogo(
+    idProducto,
+    producto
+) {
+
+    const talla =
+        await buscarOCrearTallaCatalogo(
+            producto.talla_tamano
+        );
+
+
+    const color =
+        await buscarOCrearColorCatalogo(
+            producto.color
+        );
+
+
+    const [resultado] =
+        await catalogoPool.query(
+            `INSERT INTO inventario
+            (
+                producto_id,
+                talla_id,
+                color_id,
+                inventario_stock
+            )
+            VALUES (?, ?, ?, ?)`,
+            [
+                idProducto,
+                talla.talla_id,
+                color.color_id,
+                0
+            ]
+        );
+
+
+    return {
+        inventario_id:
+            resultado.insertId,
+
+        talla:
+            talla,
+
+        color:
+            color,
+
+        stock:
+            0
+    };
+
+}
+
+
+export async function eliminarInventarioCatalogo(
+    idProducto
+) {
+
+    const [resultado] =
+        await catalogoPool.query(
+            `DELETE FROM inventario
+            WHERE producto_id = ?`,
+            [
+                idProducto
+            ]
+        );
+
+
+    return resultado;
+
+}
+
+
+export async function reemplazarInventarioCatalogo(
+    idProducto,
+    producto
+) {
+
+    await eliminarInventarioCatalogo(
+        idProducto
+    );
+
+
+    return registrarInventarioCatalogo(
+        idProducto,
+        producto
+    );
+
+}
+
 export async function registrarImagenProducto(
     imagen
 ) {
@@ -401,3 +600,4 @@ export async function establecerImagenPrincipalCatalogo(
     return resultado;
 
 }
+
